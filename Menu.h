@@ -6,14 +6,36 @@
 #ifndef MENU_H
 #define MENU_H
 
-#include <string>
+#include "MenuItem.h"
 
 using namespace std;
 
 class Menu {
-    private:
+private:
+    MenuItem **items;
+    int capacity;
+    int count;
 
-    public:
+    static const int MAX_CAPACITY = 50;
+
+public:
+    Menu(int capacity = 50);
+    Menu(const Menu &m);
+
+    bool addItem(MenuItem &item);
+
+    MenuItem *getItem(int position) const;
+    int findPosition(int code) const;
+    int getCapacity() const;
+    int getCount() const;
+    bool isFull() const;
+    bool isValidPosition(int position) const;
+
+    static int getMaxCapacity();
+
+    void print() const;
+
+    ~Menu();
 };
 
 #endif

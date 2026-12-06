@@ -6,32 +6,30 @@
 #ifndef DESSERT_H
 #define DESSERT_H
 
-#include <string>
+#include <iostream>
+#include "Money.h"
 
 using namespace std;
 
 class Dessert {
 private:
-    string name;
-    float price;
-    int calories;
-    bool hasSugar;
+    bool hasNuts;
+
+    static const int FREE_EVERY = 3;
 
 public:
-    Dessert(string name = "NA", float price = 0.0, int calories = 0, bool hasSugar = true);
+    Dessert(bool hasNuts = false);
     Dessert(const Dessert &d);
 
-    void setName(string n);
-    void setPrice(float p);
-    void setCalories(int c);
-    void setHasSugar(bool s);
+    void setHasNuts(bool n);
 
-    string getName() const;
-    float getPrice() const;
-    int getCalories() const;
-    bool getHasSugar() const;
+    bool getHasNuts() const;
 
-    void print();
+    Money priceFor(int quantity) const;
+
+    static int getFreeEvery();
+
+    void print() const;
 
     ~Dessert();
 };

@@ -11,9 +11,22 @@
 using namespace std;
 
 class Waiter {
-    private:
+private:
+    const int staffNumber;
+    string name;
 
-    public:
+public:
+    Waiter(int staffNumber = 0, string name = "NA");
+    Waiter(const Waiter &w);
+
+    void setName(string n);
+
+    int getStaffNumber() const;
+    string getName() const;
+
+    void print() const;
+
+    ~Waiter();
 };
 
 #endif

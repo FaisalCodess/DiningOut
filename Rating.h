@@ -6,14 +6,35 @@
 #ifndef RATING_H
 #define RATING_H
 
-#include <string>
+#include <iostream>
 
 using namespace std;
 
 class Rating {
-    private:
+private:
+    int sum;
+    int count;
 
-    public:
+    static const int MIN_RATING = 1;
+    static const int MAX_RATING = 5;
+
+public:
+    Rating();
+    Rating(const Rating &r);
+
+    bool addRating(int r);
+
+    int getSum() const;
+    int getCount() const;
+    bool hasRatings() const;
+    double getAverage() const;
+
+    static int getMinRating();
+    static int getMaxRating();
+
+    void print() const;
+
+    ~Rating();
 };
 
 #endif

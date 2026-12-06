@@ -7,43 +7,34 @@
 #define DRINK_H
 
 #include <string>
+#include "Money.h"
 
 using namespace std;
 
 class Drink {
-private :
-	float temp;
-	string name;
-	string size;
-	int calories;
-	bool hasSugar;
-	float price;
-	
+private:
+    string cupSize;
+    bool isHot;
+
+    static const int LARGE_EXTRA_FILS = 500;
+
 public:
-	Drink(float t = 0.0, string type = "NA", string size = "NA", int c = 0, bool s = false, float p = 0.0);
+    Drink(string cupSize = "medium", bool isHot = false);
     Drink(const Drink &d);
 
-	void setTemp(float t);
-	void setName(string t);
-	void setSize(string s);
-	void setCalories(int c);
-	void setHasSugar(bool s);
-	void setPrice(float p);
+    bool setCupSize(string s);
+    void setIsHot(bool h);
 
-	float getTemp() const;
-	string getType() const;
-	string getSize() const;
-	int getCalories() const;
-	bool getHasSugar() const;
-	float getPrice() const;
+    string getCupSize() const;
+    bool getIsHot() const;
 
-	bool isRefillable() const;
-	bool isHot() const;
-	bool isCold() const;
-	bool isNormal() const;
-	void print() const;
+    Money priceFor(int quantity) const;
 
-	~Drink();
+    static int getLargeExtraFils();
+
+    void print() const;
+
+    ~Drink();
 };
 
 #endif

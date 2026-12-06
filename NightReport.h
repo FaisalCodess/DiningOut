@@ -6,14 +6,26 @@
 #ifndef NIGHTREPORT_H
 #define NIGHTREPORT_H
 
-#include <string>
+#include "Restaurant.h"
+#include "Money.h"
 
 using namespace std;
 
 class NightReport {
-    private:
+private:
+    const Restaurant *restaurant;
 
-    public:
+public:
+    NightReport(const Restaurant &r);
+    NightReport(const NightReport &n);
+
+    int countTablesUsed() const;
+    int countGuestsServed() const;
+    Money totalRevenue() const;
+
+    void print() const;
+
+    ~NightReport();
 };
 
 #endif

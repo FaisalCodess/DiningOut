@@ -6,30 +6,35 @@
 #ifndef MONEY_H
 #define MONEY_H
 
-#include <string>
+#include <iostream>
 
 using namespace std;
 
 class Money {
 private:
-    float amount;
-    string currency;
+    int totalFils;
 
 public:
-    Money(float amount = 0.0, string currency = "JOD") ;
+    Money(int dinars = 0, int fils = 0);
+    Money(const Money &m);
 
-    void setCurrency(string curr);
-    void setAmount(float amt);
+    void setAmount(int dinars, int fils);
 
-    string getCurrency() const;
-    float getAmount() const;    
-    
-    Money addAmount(const Money& other) const;    
-    Money subtractAmount(const Money& other) const;
-    Money multiplyBy(float m) const;
-    Money divideBy(int d) const;
+    int getTotalFils() const;
+    int getDinars() const;
+    int getFils() const;
+
+    Money add(const Money &m) const;
+    Money subtract(const Money &m) const;
+    Money multiply(int quantity) const;
+    Money percentage(int percent) const;
+
+    bool isEqual(const Money &m) const;
+    bool isLess(const Money &m) const;
+    bool isGreater(const Money &m) const;
+
     void print() const;
-    
+
     ~Money();
 };
 

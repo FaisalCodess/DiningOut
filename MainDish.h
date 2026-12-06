@@ -6,14 +6,32 @@
 #ifndef MAINDISH_H
 #define MAINDISH_H
 
-#include <string>
+#include <iostream>
 
 using namespace std;
 
 class MainDish {
-    private:
+private:
+    int spiceLevel;
+    int prepTime;
 
-    public:
+    static const int MAX_SPICE_LEVEL = 3;
+
+public:
+    MainDish(int spiceLevel = 0, int prepTime = 0);
+    MainDish(const MainDish &m);
+
+    bool setSpiceLevel(int s);
+    bool setPrepTime(int t);
+
+    int getSpiceLevel() const;
+    int getPrepTime() const;
+
+    static int getMaxSpiceLevel();
+
+    void print() const;
+
+    ~MainDish();
 };
 
 #endif
