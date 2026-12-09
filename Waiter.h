@@ -10,18 +10,13 @@
 
 using namespace std;
 
-// A waiter has a staff number that never changes and a name.
-// Ratings will come from Rating in Phase 2 (Waiter will inherit from Rating).
 class Waiter {
 private:
-    const int staffNumber; // const: set once in the constructor, never changes
+    const int staffNumber; // Never changes
     string name;
 
 public:
-    // Default waiter: staff number 0 and name "NA".
     Waiter(int staffNumber = 0, string name = "NA");
-
-    // No dynamic memory, so the copy just copies the values.
     Waiter(const Waiter &w);
 
     void setName(string n);
@@ -31,7 +26,6 @@ public:
 
     void print() const;
 
-    // Nothing to delete here.
     ~Waiter();
 };
 

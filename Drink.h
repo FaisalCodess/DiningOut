@@ -11,39 +11,29 @@
 
 using namespace std;
 
-// Drink only keeps what is special for drinks.
-// Name, code, price and stock are in MenuItem.
-// In Phase 2 Drink will inherit from MenuItem.
 class Drink {
 private:
-    string cupSize; // "small", "medium" or "large"
-    bool isHot;     // true = hot, false = cold
+    string cupSize; // small, medium or large
+    bool isHot;
 
-    // Value is set in the .cpp file: LARGE_EXTRA_FILS = 500 (0.500 JD)
-    static const int LARGE_EXTRA_FILS;
+    static const int LARGE_EXTRA_FILS; // 500, set in the .cpp
 
 public:
-    // If cupSize is not small, medium or large, we use "medium".
     Drink(string cupSize = "medium", bool isHot = false);
-
-    // No dynamic memory, so the copy just copies the values.
     Drink(const Drink &d);
 
-    // Returns false if s is not small, medium or large, and nothing changes.
-    bool setCupSize(string s);
+    bool setCupSize(string s); // false if not small, medium or large
     void setIsHot(bool h);
 
     string getCupSize() const;
     bool getIsHot() const;
 
-    // In Phase 2: price * quantity, plus 0.500 JD for each large drink.
-    Money priceFor(int quantity) const;
+    Money priceFor(int quantity) const; // +0.500 JD per large drink
 
     static int getLargeExtraFils();
 
     void print() const;
 
-    // Nothing to delete here.
     ~Drink();
 };
 

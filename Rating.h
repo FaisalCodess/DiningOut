@@ -10,36 +10,23 @@
 
 using namespace std;
 
-// Rating keeps the sum and the count of good ratings (1 to 5).
-// Every rated object (dish, dessert, waiter) has its own totals.
-// In Phase 2 MainDish, Dessert and Waiter will inherit from Rating.
 class Rating {
 private:
-    int sum;   // Sum of all good ratings
-    int count; // How many good ratings we got
+    int sum;
+    int count;
 
-    // Same for all objects. Values are set in the .cpp file
-    // (like Box::count in the guide): MIN_RATING = 1, MAX_RATING = 5
-    static const int MIN_RATING;
-    static const int MAX_RATING;
+    static const int MIN_RATING; // 1, set in the .cpp
+    static const int MAX_RATING; // 5, set in the .cpp
 
 public:
-    // Starts with sum = 0 and count = 0 (no ratings yet)
-    Rating();
-
-    // No dynamic memory, so the copy just copies sum and count.
+    Rating(); // sum = 0, count = 0
     Rating(const Rating &r);
 
-    // Returns false if r is not 1 to 5, and nothing changes.
-    bool addRating(int r);
+    bool addRating(int r); // false if r is not 1 to 5
 
     int getSum() const;
     int getCount() const;
-
-    // false means no ratings yet. This is not the same as an average of 0.
-    bool hasRatings() const;
-
-    // Returns 0 if there are no ratings, so check hasRatings() first.
+    bool hasRatings() const; // false means no ratings yet
     double getAverage() const;
 
     static int getMinRating();
@@ -47,7 +34,6 @@ public:
 
     void print() const;
 
-    // Nothing to delete here.
     ~Rating();
 };
 
