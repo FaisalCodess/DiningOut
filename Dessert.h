@@ -11,26 +11,35 @@
 
 using namespace std;
 
+// Dessert only keeps what is special for desserts.
+// Name, code, price and stock are in MenuItem, ratings are in Rating.
+// In Phase 2 Dessert will inherit from MenuItem and Rating.
 class Dessert {
 private:
-    bool hasNuts;
+    bool hasNuts; // true if the dessert has nuts
 
-    static const int FREE_EVERY = 3;
+    // Value is set in the .cpp file: FREE_EVERY = 3 (every 3rd portion is free)
+    static const int FREE_EVERY;
 
 public:
     Dessert(bool hasNuts = false);
+
+    // No dynamic memory, so the copy just copies the value.
     Dessert(const Dessert &d);
 
     void setHasNuts(bool n);
 
     bool getHasNuts() const;
 
+    // In Phase 2: every 3rd portion is free.
+    // Example: 7 portions, 2 are free, so we pay for 5.
     Money priceFor(int quantity) const;
 
     static int getFreeEvery();
 
     void print() const;
 
+    // Nothing to delete here.
     ~Dessert();
 };
 
